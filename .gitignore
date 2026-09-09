@@ -1,0 +1,15 @@
+# Compilados de Maven
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Variables de entorno / secretos
+.env
+
+# Logs y temporales del sistema
+*.log
+.DS_Store
+Thumbs.db

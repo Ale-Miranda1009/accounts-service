@@ -1,0 +1,111 @@
+### Crear cliente
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "fullName": "Ana Martinez",
+  "email": "ana.martinez@example.com"
+}
+
+### Crear segundo cliente
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "fullName": "Luis Gomez",
+  "email": "luis.gomez@example.com"
+}
+
+### Listar clientes
+GET http://localhost:8081/customers
+
+### Consultar cliente
+GET http://localhost:8081/customers/1
+
+### Crear cuenta del cliente 1
+POST http://localhost:8081/accounts
+Content-Type: application/json
+
+{
+  "accountNumber": "ES-0001",
+  "initialBalance": 1500.00,
+  "customerId": 1
+}
+
+### Crear cuenta del cliente 2
+POST http://localhost:8081/accounts
+Content-Type: application/json
+
+{
+  "accountNumber": "ES-0002",
+  "initialBalance": 50.00,
+  "customerId": 2
+}
+
+### Listar cuentas
+GET http://localhost:8081/accounts
+
+### Cuentas de un cliente
+GET http://localhost:8081/customers/1/accounts
+
+### Depositar
+POST http://localhost:8081/accounts/1/deposits
+Content-Type: application/json
+
+{
+  "amount": 250.50,
+  "description": "Nomina"
+}
+
+### Retirar
+POST http://localhost:8081/accounts/1/withdrawals
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "description": "Cajero"
+}
+
+### Transferir de la cuenta 1 a la 2
+POST http://localhost:8081/accounts/1/transfers
+Content-Type: application/json
+
+{
+  "targetAccountId": 2,
+  "amount": 300.00,
+  "description": "Alquiler"
+}
+
+### Movimientos de la cuenta 1
+GET http://localhost:8081/accounts/1/transactions
+
+### Error 422 - saldo insuficiente
+POST http://localhost:8081/accounts/2/withdrawals
+Content-Type: application/json
+
+{
+  "amount": 999999.00,
+  "description": "Prueba de saldo insuficiente"
+}
+
+### Error 404 - cuenta inexistente
+GET http://localhost:8081/accounts/9999
+
+### Error 400 - datos invalidos
+POST http://localhost:8081/accounts
+Content-Type: application/json
+
+{
+  "accountNumber": "",
+  "initialBalance": -10,
+  "customerId": null
+}
+
+### Error 409 - email duplicado
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "fullName": "Otra Persona",
+  "email": "ana.martinez@example.com"
+}

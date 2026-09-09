@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BankConnect · accounts-service</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <img src="logo.png" alt="BankConnect">
+    <div class="grow"></div>
+    <input class="search" id="searchTop" type="text" placeholder="Buscar cuenta o titular" aria-label="Buscar">
+    <a href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+    <span class="hair"></span>
+    <button class="ghost" id="theme" type="button"><i></i><span id="themeLabel">Claro</span></button>
+    <span class="hair"></span>
+    <span class="who" id="conn"><i id="connDot"></i><span id="connText">Conectando…</span></span>
+  </header>
+
+  <div class="cols">
+
+    <aside class="rail">
+      <div class="head">
+        <input id="filterAcc" type="text" placeholder="Filtrar cuentas" aria-label="Filtrar cuentas">
+        <div class="chips" role="group" aria-label="Filtro de cuentas">
+          <button class="chip" type="button" data-chip="all" aria-pressed="true">Todas</button>
+          <button class="chip" type="button" data-chip="active" aria-pressed="false">Activas</button>
+          <button class="chip" type="button" data-chip="inactive" aria-pressed="false">Inactivas</button>
+          <button class="chip" type="button" data-chip="deleted" aria-pressed="false">Eliminadas</button>
+        </div>
+      </div>
+      <div class="title eyebrow"><span>Cuentas</span><span class="mono" id="accCount">0</span></div>
+      <div class="list" id="accList"></div>
+      <div class="foot">
+        <button class="btn primary" type="button" id="openAcc">Nueva cuenta</button>
+        <button class="btn secondary" type="button" id="openCli">Nuevo cliente</button>
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="hero">
+        <div class="id">
+          <div class="idline">
+            <span class="acctno" id="selNum">—</span>
+            <span class="badge ok" id="selState">Activa</span>
+            <span class="badge cop">COP</span>
+          </div>
+          <span class="sub" id="selSub">Selecciona una cuenta en el rail izquierdo</span>
+        </div>
+        <div class="acciones" id="acciones"></div>
+        <div class="saldo">
+          <span class="eyebrow">Saldo disponible</span>
+          <b id="selBal">$ 0,00</b>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="ops" id="ops">
+        <form class="card" id="formIn" autocomplete="off">
+          <h3><span class="pos">+</span>Ingresar</h3>
+          <div class="body">
+            <div class="field">
+              <label for="inAmt">Importe</label>
+              <input class="amount" id="inAmt" type="number" step="0.01" min="0" placeholder="0,00" inputmode="decimal">
+              <span class="help">Se acredita de inmediato en la cuenta abierta.</span>
+            </div>
+            <div class="field">
+              <label for="inCon">Concepto</label>
+              <input id="inCon" type="text" placeholder="Consignación caja 3">
+            </div>
+            <button class="btn primary" type="submit">Ingresar</button>
+          </div>
+        </form>
+
+        <form class="card" id="formOut" autocomplete="off">
+          <h3><span class="neg">&minus;</span>Retirar</h3>
+          <div class="body">
+            <div class="field">
+              <label for="outAmt">Importe</label>
+              <input class="amount" id="outAmt" type="number" step="0.01" min="0" placeholder="0,00" inputmode="decimal">
+              <span class="help" id="outMax">Máx. $ 0,00</span>
+            </div>
+            <div class="field">
+              <label for="outCon">Concepto</label>
+              <input id="outCon" type="text" placeholder="Retiro ventanilla">
+            </div>
+            <button class="btn secondary" type="submit">Retirar</button>
+          </div>
+        </form>
+
+        <form class="card" id="formTr" autocomplete="off">
+          <h3><span style="color:var(--primary)">&rarr;</span>Transferir</h3>
+          <div class="body">
+            <div class="field">
+              <label for="trDst">Cuenta destino</label>
+              <select id="trDst"></select>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="trAmt">Importe</label>
+                <input class="amount" id="trAmt" type="number" step="0.01" min="0" placeholder="0,00" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="trCon">Concepto</label>
+                <input id="trCon" type="text" placeholder="Traslado">
+              </div>
+            </div>
+            <button class="btn secondary" type="submit">Transferir</button>
+          </div>
+        </form>
+
+        <form class="card" id="formCli" autocomplete="off">
+          <h3>Nuevo cliente</h3>
+          <div class="body">
+            <div class="two">
+              <div class="field">
+                <label for="cliName">Nombre completo</label>
+                <input id="cliName" type="text" placeholder="Ana María Restrepo">
+              </div>
+              <div class="field">
+                <label for="cliMail">Email</label>
+                <input id="cliMail" type="email" placeholder="ana@correo.co">
+              </div>
+            </div>
+            <button class="btn secondary" type="submit">Crear cliente</button>
+            <div class="field">
+              <label>Clientes registrados</label>
+              <div id="cliList" style="display:grid;gap:4px"></div>
+            </div>
+          </div>
+        </form>
+
+        <form class="card" id="formAcc" autocomplete="off">
+          <h3>Nueva cuenta</h3>
+          <div class="body">
+            <div class="two">
+              <div class="field">
+                <label for="accNum">Número de cuenta</label>
+                <input id="accNum" type="text" placeholder="1005" style="font-family:var(--mono)">
+              </div>
+              <div class="field">
+                <label for="accBal">Saldo inicial</label>
+                <input class="amount" id="accBal" type="number" step="0.01" min="0" placeholder="0,00" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="accCli">Cliente</label>
+              <select id="accCli"></select>
+            </div>
+            <button class="btn secondary" type="submit">Crear cuenta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="ledger">
+      <div class="head">
+        <b>Movimientos</b>
+        <span class="mono" style="font-size:12px;color:var(--silver-500)" id="movCount">0 registros</span>
+      </div>
+      <div class="rows" id="movList"></div>
+      <div class="foot">
+        <span style="font-size:13px;color:var(--text-muted)">Subtotal</span>
+        <b id="subtotal">$ 0,00</b>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
