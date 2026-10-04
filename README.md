@@ -3,6 +3,12 @@
 API REST para gestionar clientes, cuentas bancarias y movimientos de dinero
 (ingresos, retiros y transferencias). Java 17 + Spring Boot + PostgreSQL.
 
+**Demo en vivo:** https://accounts-service-kxsg.onrender.com
+· Swagger: https://accounts-service-kxsg.onrender.com/swagger-ui.html
+
+> Está en el plan gratuito de Render: si lleva un rato sin visitas, la primera
+> carga tarda unos 50 segundos mientras el servidor arranca.
+
 Lo hice para aprender a montar un backend completo. Casi todo lo que hay aquí
 salió de preguntarme qué pasaría si esto manejara dinero real.
 
